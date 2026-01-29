@@ -6,6 +6,10 @@ import unicodedata
 def predict_nationality(surname: str) -> str:
     s = normalize_name(surname)
 
+    #Japanese
+    if re.search(r"(sawa|zawa|yama|moto|kawa|gawa|saki|zaki|mura|naka|shima|tani|hara|kura|kami|mari|yoshi|iro|aida|ida|oda|uda|shi|wano)$", s):
+        return "Japanese"
+
     # Irish / Scottish
     # O'Riordan style
     if re.search(r"^o'", s):
@@ -48,9 +52,7 @@ def predict_nationality(surname: str) -> str:
     if re.search(r"levy$", s):
         return "French"
 
-    #Japanese
-    if re.search(r"(sawa|zawa|yama|moto|kawa|gawa|saki|zaki|no|ta|da)$", s):
-        return "Japanese"
+
 
     #Chinese / East Asian
     if re.fullmatch(r"[a-z]{1,2}", s):
@@ -68,7 +70,7 @@ def normalize_name(surname: str) -> str:
     s = unicodedata.normalize("NFKD", s)
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
 
-    # Normalize apostrophes to plain '
+    # Normalize apostrophes to plain
     s = s.replace("’", "'").replace("`", "'")
 
     return s
